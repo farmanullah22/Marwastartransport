@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #10151D;
+  --bg-secondary: #191F29;
+  --accent-gold: #D5A64A;
+  --text-white: #F4F4F0;
+  --text-muted: #A7ADB7;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-white);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-fleet {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10;
+  }
+
+  .glass-panel {
+    background: rgba(25, 31, 41, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(244, 244, 240, 0.09);
+  }
+
+  .gold-hairline {
+    border: 1px solid rgba(213, 166, 74, 0.25);
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#D5A64A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#10151D] transition-all duration-300 hover:bg-[#E4BF73] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5A64A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#10151D] disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:py-3.5 sm:tracking-[0.16em];
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#F4F4F0]/25 bg-[#10151D]/50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F0] backdrop-blur-sm transition-all duration-300 hover:border-[#D5A64A] hover:text-[#D5A64A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5A64A] disabled:cursor-not-allowed disabled:opacity-50 sm:px-6 sm:py-3.5 sm:tracking-[0.16em];
+  }
+
+  .input-dark {
+    @apply w-full min-w-0 rounded-sm border border-[#F4F4F0]/15 bg-[#10151D] px-3.5 py-3 text-base text-[#F4F4F0] placeholder-[#A7ADB7]/60 transition-colors duration-200 focus:border-[#D5A64A] focus:outline-none sm:px-4 sm:text-sm;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #10151D;
+}
+::-webkit-scrollbar-thumb {
+  background: #27303F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D5A64A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

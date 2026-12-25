@@ -1,0 +1,142 @@
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, MessageCircle, ArrowUpRight } from 'lucide-react';
+import BrandLogo from './BrandLogo';
+import { useSettings } from '../context/SettingsContext';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/fleet', label: 'Our Fleet' },
+  { to: '/solutions', label: 'Rental Solutions' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact' },
+];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { settings } = useSettings();
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  const whatsappHref = buildWhatsAppUrl(
+    settings.whatsappNumber,
+    `Hello ${settings.businessName}, I would like to enquire about commercial refrigerated truck rentals in the UAE.`
+  );
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileOpen
+          ? 'border-b border-[#F4F4F0]/10 bg-[#10151D]/92 backdrop-blur-md shadow-lg'
+          : 'bg-gradient-to-b from-[#10151D]/85 via-[#10151D]/45 to-transparent'
+      }`}
+    >
+      <div className="container-fleet flex h-[68px] items-center justify-between gap-3 sm:h-20 sm:gap-4">
+        <Link to="/" aria-label={`${settings.businessName} Home`} className="min-w-0 shrink">
+          <BrandLogo businessName={settings.businessName} logoUrl={settings.logo} size="md" />
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `relative text-xs font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                  isActive ? 'text-[#D5A64A]' : 'text-[#F4F4F0]/80 hover:text-[#F4F4F0]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D5A64A]" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-3">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#F4F4F0]/15 bg-[#191F29]/70 text-[#F4F4F0] transition-colors hover:border-[#D5A64A] hover:text-[#D5A64A]"
+          >
+            <MessageCircle className="h-4 w-4" />
+          </a>
+          <Link to="/request-quote" className="btn-primary py-2.5 px-5">
+            Request a Quote
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label="Toggle navigation menu"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#F4F4F0]/15 bg-[#191F29]/80 text-[#F4F4F0] lg:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {/* Mobile navigation drawer */}
+      {mobileOpen && (
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#F4F4F0]/10 bg-[#10151D] px-4 py-5 sm:px-5 sm:py-6 lg:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `rounded-sm px-3 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    isActive
+                      ? 'bg-[#191F29] text-[#D5A64A]'
+                      : 'text-[#F4F4F0]/85 hover:bg-[#191F29]/60'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="mt-5 flex flex-col gap-3 border-t border-[#F4F4F0]/10 pt-5">
+            <Link to="/request-quote" className="btn-primary w-full">
+              Request a Quote
+            </Link>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary w-full"
+            >
+              <MessageCircle className="h-4 w-4 text-[#D5A64A]" />
+              WhatsApp Enquiry
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export default Navbar;
