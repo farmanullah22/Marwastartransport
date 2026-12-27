@@ -112,6 +112,25 @@ const INDUSTRIES = [
   { name: 'Distribution', icon: PackageCheck, desc: 'Wholesale cold storage delivery corridors.' },
 ];
 
+const FAQ_ITEMS = [
+  {
+    q: 'What refrigerated truck capacities does Marwa Star Transport offer in the UAE?',
+    a: 'We offer 1–10 ton commercial vehicle and refrigerated box truck options, including Isuzu refrigerated box trucks suited for chilled and frozen distribution.',
+  },
+  {
+    q: 'Which Emirates do you cover for commercial truck rentals?',
+    a: 'We provide UAE-wide service coverage across Abu Dhabi (Mussafah), Dubai, Sharjah, Ajman, and inter-emirate commercial delivery corridors.',
+  },
+  {
+    q: 'Can I rent a refrigerated truck with or without a driver?',
+    a: 'Yes. You can submit a rental enquiry for either With Driver or Without Driver (for qualified commercial drivers) across daily, weekly, monthly, or long-term terms.',
+  },
+  {
+    q: 'Is support available outside standard daytime hours?',
+    a: 'Yes. We provide 24/7 transport support for commercial rental enquiries, dispatch coordination, and active UAE fleet operations.',
+  },
+];
+
 export function HomePage() {
   const { settings } = useSettings();
   const [vehicles, setVehicles] = useState([]);
@@ -146,12 +165,70 @@ export function HomePage() {
   }, []);
 
   const showVideo = !videoFailed && !prefersReducedMotion;
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AutoRental',
+      name: settings.businessName,
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo.png`,
+      image: `${siteUrl}/images/hero-truck.webp`,
+      description:
+        'Commercial vehicle and 1–10 ton refrigerated box truck rentals across Abu Dhabi, Dubai, Sharjah, and the UAE with 24/7 transport support.',
+      telephone: settings.contactNumber,
+      email: settings.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: settings.address,
+        addressLocality: 'Abu Dhabi',
+        addressCountry: 'AE',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 24.366594,
+        longitude: 54.502022,
+      },
+      areaServed: settings.serviceAreas || ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'UAE'],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ];
 
   return (
     <>
       <SEO
         title="Commercial Vehicle & Refrigerated Truck Rentals · UAE"
-        description="Marwa Star Transport provides 1–10 ton refrigerated box truck rentals with 24/7 transport support and UAE-wide service coverage."
+        description="Marwa Star Transport provides 1–10 ton refrigerated box truck and chiller truck rentals across Abu Dhabi, Dubai, Sharjah & UAE with 24/7 transport support."
+        keywords="Marwa Star Transport, refrigerated truck rental UAE, chiller truck rental Abu Dhabi, chiller truck rental Dubai, Isuzu refrigerated truck rental, 1 to 10 ton truck rental UAE, Mussafah refrigerated transport"
+        structuredData={structuredData}
       />
 
       {/* SECTION B: CINEMATIC VIDEO HERO */}
@@ -500,6 +577,32 @@ export function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* UAE RENTAL FAQ */}
+      <section className="border-t border-[#F4F4F0]/10 bg-[#141A24] py-14 sm:py-20">
+        <div className="container-fleet">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5A64A]">
+              Common Questions
+            </span>
+            <h2 className="mt-2.5 font-display text-2xl font-bold text-[#F4F4F0] sm:mt-3 sm:text-3xl">
+              Refrigerated Truck Rental FAQ · UAE
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 sm:gap-6">
+            {FAQ_ITEMS.map((item) => (
+              <div
+                key={item.q}
+                className="rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] p-5 sm:p-6"
+              >
+                <h3 className="font-display text-base font-semibold text-[#F4F4F0]">{item.q}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#A7ADB7]">{item.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

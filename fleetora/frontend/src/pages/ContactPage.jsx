@@ -63,8 +63,9 @@ export function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact Us"
-        description={`Contact ${settings.businessName} for commercial refrigerated truck rentals across Dubai, Abu Dhabi, Sharjah, and the UAE.`}
+        title="Contact Us | Abu Dhabi & UAE Operations Desk"
+        description={`Contact ${settings.businessName} (+971 50 1279944) for 24/7 commercial refrigerated truck rentals in Mussafah Abu Dhabi, Dubai, Sharjah & across the UAE.`}
+        keywords="Marwa Star Transport contact, refrigerated truck rental Mussafah Abu Dhabi, chiller truck WhatsApp UAE"
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-12 pt-24 sm:pb-16 sm:pt-32">

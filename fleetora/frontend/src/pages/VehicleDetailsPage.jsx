@@ -114,9 +114,58 @@ export function VehicleDetailsPage() {
     })
   );
 
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
+  const vehicleStructuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: vehicle.name,
+      description: vehicle.description,
+      brand: { '@type': 'Brand', name: vehicle.brand },
+      category: vehicle.category,
+      image: images.map((img) =>
+        img.url.startsWith('http') ? img.url : `${siteUrl}${img.url}`
+      ),
+      ...(hasConfiguredPricing && pricing.daily
+        ? {
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: pricing.currency || 'AED',
+              price: pricing.daily,
+              availability:
+                vehicle.availability === 'Available'
+                  ? 'https://schema.org/InStock'
+                  : 'https://schema.org/OutOfStock',
+            },
+          }
+        : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Our Fleet', item: `${siteUrl}/fleet` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: vehicle.name,
+          item: `${siteUrl}/fleet/${vehicle.slug || vehicle._id}`,
+        },
+      ],
+    },
+  ];
+
   return (
     <>
-      <SEO title={vehicle.name} description={vehicle.description} />
+      <SEO
+        title={`${vehicle.name} Rental · UAE`}
+        description={vehicle.description}
+        keywords={`${vehicle.name}, ${vehicle.brand} refrigerated truck rental UAE, ${vehicle.category} Abu Dhabi, chiller truck hire Dubai`}
+        image={images[0]?.url}
+        type="product"
+        structuredData={vehicleStructuredData}
+      />
 
       <section className="pb-14 pt-24 sm:pb-16 sm:pt-28 lg:pt-32">
         <div className="container-fleet">

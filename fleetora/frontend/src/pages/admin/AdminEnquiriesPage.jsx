@@ -39,7 +39,7 @@ export function AdminEnquiriesPage() {
 
   return (
     <>
-      <SEO title="Manage Enquiries" />
+      <SEO title="Manage Enquiries" noIndex />
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>

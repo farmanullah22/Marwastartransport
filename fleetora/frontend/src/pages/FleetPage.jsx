@@ -64,8 +64,9 @@ export function FleetPage() {
   return (
     <>
       <SEO
-        title="Our Commercial Fleet"
-        description="Browse Marwa Star Transport's 1–10 ton refrigerated commercial box trucks available for daily, weekly, monthly, and long-term rental across the UAE."
+        title="Our Commercial Fleet | Refrigerated & Chiller Trucks UAE"
+        description="Browse Marwa Star Transport's 1–10 ton refrigerated commercial box trucks available for daily, weekly, monthly, and long-term rental across Abu Dhabi, Dubai & UAE."
+        keywords="commercial truck fleet UAE, refrigerated box truck rental, Isuzu chiller truck Abu Dhabi, 1 to 10 ton truck hire Dubai"
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-10 pt-24 sm:pb-14 sm:pt-32">

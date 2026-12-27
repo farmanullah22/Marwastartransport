@@ -58,8 +58,9 @@ export function RentalSolutionsPage() {
   return (
     <>
       <SEO
-        title="Rental Solutions"
-        description="Daily, weekly, monthly, and long-term commercial refrigerated truck rental solutions across the UAE."
+        title="Rental Solutions | Daily, Weekly, Monthly & Long-Term UAE"
+        description="Daily, weekly, monthly, and long-term commercial refrigerated truck rental solutions across Abu Dhabi, Dubai, Sharjah & UAE with 24/7 support."
+        keywords="daily refrigerated truck rental UAE, monthly chiller truck lease Dubai, long term commercial truck rental Abu Dhabi"
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-12 pt-24 sm:pb-16 sm:pt-32">

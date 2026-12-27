@@ -11,6 +11,7 @@ import enquiryRoutes from './routes/enquiryRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import seoRoutes, { serveSitemap } from './routes/seoRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -55,6 +56,9 @@ app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'fleetora-api', timestamp: new Date().toISOString() });
 });
+
+app.use('/', seoRoutes);
+app.get('/api/sitemap.xml', serveSitemap);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/vehicles', vehicleRoutes);

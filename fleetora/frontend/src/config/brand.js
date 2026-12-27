@@ -2,6 +2,7 @@
 // Live values are loaded from the backend Settings API and override these defaults when configured.
 export const DEFAULT_BRAND_CONFIG = {
   businessName: import.meta.env.VITE_BRAND_NAME || 'Marwa Star Transport',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://marwastartransport.com',
   tagline: 'Your Business Needs. Our Fleet Delivers.',
   category: 'Commercial Vehicle & Refrigerated Truck Rentals',
   market: 'United Arab Emirates',

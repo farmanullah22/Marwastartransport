@@ -33,7 +33,7 @@ export function AdminCustomersPage() {
 
   return (
     <>
-      <SEO title="Manage Customers" />
+      <SEO title="Manage Customers" noIndex />
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>

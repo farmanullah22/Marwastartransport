@@ -193,7 +193,7 @@ export function AdminVehiclesPage() {
 
   return (
     <>
-      <SEO title="Manage Vehicles" />
+      <SEO title="Manage Vehicles" noIndex />
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>

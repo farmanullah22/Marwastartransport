@@ -77,7 +77,7 @@ export function AdminDashboardPage() {
 
   return (
     <>
-      <SEO title="Admin Dashboard" />
+      <SEO title="Admin Dashboard" noIndex />
       <div className="space-y-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>

@@ -85,7 +85,7 @@ export function AdminSettingsPage() {
 
   return (
     <>
-      <SEO title="Website Settings" />
+      <SEO title="Website Settings" noIndex />
       <div className="max-w-4xl space-y-6">
         <div>
           <h2 className="font-display text-2xl font-bold text-[#F4F4F0]">Website Settings</h2>

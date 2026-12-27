@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://fleetora.ae/sitemap.xml
+Sitemap: https://marwastartransport.com/sitemap.xml

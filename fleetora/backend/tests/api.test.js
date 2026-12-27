@@ -159,4 +159,12 @@ describe('FLEETORA Backend REST API', () => {
     assert.equal(custRes.status, 200);
     assert.ok(custRes.body.customers.length >= 2);
   });
+
+  it('GET /sitemap.xml dynamically lists marwastartransport.com pages and active vehicles', async () => {
+    const res = await request(app).get('/sitemap.xml');
+    assert.equal(res.status, 200);
+    assert.match(res.headers['content-type'], /application\/xml/);
+    assert.ok(res.text.includes('https://marwastartransport.com/'));
+    assert.ok(res.text.includes('https://marwastartransport.com/fleet/isuzu-refrigerated-box-truck'));
+  });
 });

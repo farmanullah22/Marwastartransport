@@ -41,7 +41,7 @@ export function AdminLoginPage() {
 
   return (
     <>
-      <SEO title="Admin Login" />
+      <SEO title="Admin Login" noIndex />
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#10151D] px-5 py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex justify-center">

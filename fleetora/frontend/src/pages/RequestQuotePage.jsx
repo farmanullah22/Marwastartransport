@@ -20,7 +20,8 @@ export function RequestQuotePage() {
     <>
       <SEO
         title="Request a Rental Quote"
-        description="Submit a commercial refrigerated truck rental enquiry in the UAE. Choose your vehicle, dates, rental duration, and driver preference."
+        description="Submit a 1–10 ton commercial refrigerated truck rental enquiry in the UAE. Choose your vehicle, dates, rental duration, and driver preference."
+        keywords="refrigerated truck quote UAE, rent chiller truck Abu Dhabi, commercial truck booking Dubai"
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-10 pt-24 sm:pb-14 sm:pt-32">

@@ -68,7 +68,7 @@ export function AdminBookingsPage() {
 
   return (
     <>
-      <SEO title="Manage Bookings" />
+      <SEO title="Manage Bookings" noIndex />
       <div className="space-y-6">
         <div>
           <h2 className="font-display text-2xl font-bold text-[#F4F4F0]">Manage Bookings</h2>

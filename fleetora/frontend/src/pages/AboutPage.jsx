@@ -11,7 +11,8 @@ export function AboutPage() {
     <>
       <SEO
         title="About Us"
-        description={`Learn about ${settings.businessName} — commercial refrigerated box truck rentals serving UAE businesses and individuals.`}
+        description={`Learn about ${settings.businessName} — 1–10 ton commercial refrigerated box truck rentals with 24/7 transport support across Abu Dhabi, Dubai & the UAE.`}
+        keywords="Marwa Star Transport, commercial vehicle rental Abu Dhabi, refrigerated transport Mussafah, UAE cold chain logistics"
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-12 pt-24 sm:pb-16 sm:pt-32">
