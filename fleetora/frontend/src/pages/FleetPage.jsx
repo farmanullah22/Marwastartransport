@@ -83,10 +83,10 @@ export function FleetPage() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-16">
+      <section className="py-10 sm:py-12 lg:py-16">
         <div className="container-fleet">
           {/* Filter Bar */}
-          <div className="rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] p-5">
+          <div className="rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D5A64A]">
                 <SlidersHorizontal className="h-4 w-4" />

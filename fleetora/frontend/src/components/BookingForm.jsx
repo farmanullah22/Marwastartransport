@@ -217,7 +217,7 @@ export function BookingForm({ preselectedVehicleId = '', compact = false }) {
       onSubmit={handleSubmit}
       noValidate
       className={`rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] ${
-        compact ? 'p-6' : 'p-6 sm:p-8 lg:p-10'
+        compact ? 'p-4 sm:p-6' : 'p-4 sm:p-8 lg:p-10'
       }`}
     >
       {serverError && (

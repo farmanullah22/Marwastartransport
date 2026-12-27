@@ -20,11 +20,11 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#F4F4F0]/10 bg-[#0B0F15] pb-20 text-[#A7ADB7] sm:pb-0">
-      <div className="container-fleet py-12 sm:py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-fleet py-10 sm:py-16">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Brand column */}
-          <div className="space-y-5">
-            <BrandLogo businessName={settings.businessName} logoUrl={settings.logo} showSub />
+          <div className="space-y-4 sm:space-y-5">
+            <BrandLogo businessName={settings.businessName} logoUrl={settings.logo} />
             <p className="text-sm leading-relaxed text-[#A7ADB7]">
               {settings.tagline} Dedicated refrigerated commercial box truck rentals engineered for
               businesses and individuals across the United Arab Emirates.
@@ -170,12 +170,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-[#F4F4F0]/10 pt-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-[#F4F4F0]/10 pt-7 text-xs sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
           <p>
             © {new Date().getFullYear()} {settings.businessName}. Commercial Vehicle &amp; Refrigerated
             Truck Rentals · UAE.
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-6">
             <Link to="/privacy-policy" className="hover:text-[#F4F4F0]">
               Privacy Policy
             </Link>

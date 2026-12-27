@@ -201,7 +201,7 @@ export function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] p-7 sm:p-9"
+                className="rounded-sm border border-[#F4F4F0]/10 bg-[#191F29] p-4 sm:p-8 lg:p-9"
               >
                 <h2 className="font-display text-xl font-semibold text-[#F4F4F0]">
                   Send a General Enquiry
