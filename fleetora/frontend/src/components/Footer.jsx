@@ -58,6 +58,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/gallery" className="transition-colors hover:text-[#D5A64A]">
+                  Gallery
+                </Link>
+              </li>
+              <li>
                 <Link to="/solutions" className="transition-colors hover:text-[#D5A64A]">
                   Rental Solutions
                 </Link>

@@ -5,6 +5,7 @@ import { connectDB, disconnectDB } from '../config/db.js';
 import User from '../models/User.js';
 import Vehicle from '../models/Vehicle.js';
 import Setting from '../models/Setting.js';
+import GalleryItem from '../models/GalleryItem.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
@@ -74,6 +75,40 @@ export async function seedDatabase({ closeConnection = false } = {}) {
       isSampleData: true,
     });
     console.log('[Seed] Created sample Isuzu Refrigerated Box Truck');
+  }
+
+  const existingGallery = await GalleryItem.countDocuments({});
+  if (existingGallery === 0) {
+    await GalleryItem.insertMany([
+      {
+        title: 'Isuzu Refrigerated Box Truck — Exterior',
+        caption: 'White commercial refrigerated box truck with roof-mounted cooling unit for UAE cold-chain delivery.',
+        category: 'Refrigerated Fleet',
+        imageUrl: '/images/isuzu-front.webp',
+        featured: true,
+        active: true,
+        sortOrder: 1,
+      },
+      {
+        title: 'Food-Grade Insulated Cargo Interior',
+        caption: 'Clean stainless steel and ribbed aluminum refrigerated cargo bay ready for temperature-controlled loads.',
+        category: 'Vehicles',
+        imageUrl: '/images/isuzu-cargo.webp',
+        featured: true,
+        active: true,
+        sortOrder: 2,
+      },
+      {
+        title: 'UAE Commercial Dispatch Operations',
+        caption: 'Serving Abu Dhabi, Dubai, Sharjah, and UAE-wide routes with 24/7 transport support.',
+        category: 'Operations',
+        imageUrl: '/images/hero-truck.webp',
+        featured: false,
+        active: true,
+        sortOrder: 3,
+      },
+    ]);
+    console.log('[Seed] Created sample Gallery items');
   }
 
   if (closeConnection) {

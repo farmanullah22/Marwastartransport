@@ -11,6 +11,7 @@ import enquiryRoutes from './routes/enquiryRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import galleryRoutes from './routes/galleryRoutes.js';
 import seoRoutes, { serveSitemap } from './routes/seoRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
@@ -67,6 +68,7 @@ app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/gallery', galleryRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

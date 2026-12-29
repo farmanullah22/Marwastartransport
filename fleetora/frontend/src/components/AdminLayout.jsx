@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Truck,
+  Images,
   CalendarCheck,
   Users,
   MessageSquare,
@@ -19,6 +20,7 @@ import { useSettings } from '../context/SettingsContext';
 const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/vehicles', label: 'Manage Vehicles', icon: Truck },
+  { to: '/admin/gallery', label: 'Manage Gallery', icon: Images },
   { to: '/admin/bookings', label: 'Manage Bookings', icon: CalendarCheck },
   { to: '/admin/customers', label: 'Manage Customers', icon: Users },
   { to: '/admin/enquiries', label: 'Manage Enquiries', icon: MessageSquare },

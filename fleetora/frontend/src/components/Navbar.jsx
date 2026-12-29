@@ -8,6 +8,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/fleet', label: 'Our Fleet' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/solutions', label: 'Rental Solutions' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
@@ -47,7 +48,7 @@ export function Navbar() {
           <BrandLogo businessName={settings.businessName} logoUrl={settings.logo} size="md" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}

@@ -8,6 +8,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import HomePage from './pages/HomePage';
 import FleetPage from './pages/FleetPage';
+import GalleryPage from './pages/GalleryPage';
 import VehicleDetailsPage from './pages/VehicleDetailsPage';
 import RentalSolutionsPage from './pages/RentalSolutionsPage';
 import AboutPage from './pages/AboutPage';
@@ -19,6 +20,7 @@ import TermsPage from './pages/TermsPage';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminVehiclesPage from './pages/admin/AdminVehiclesPage';
+import AdminGalleryPage from './pages/admin/AdminGalleryPage';
 import AdminBookingsPage from './pages/admin/AdminBookingsPage';
 import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 import AdminEnquiriesPage from './pages/admin/AdminEnquiriesPage';
@@ -44,6 +46,7 @@ export function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/fleet" element={<FleetPage />} />
               <Route path="/fleet/:id" element={<VehicleDetailsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/solutions" element={<RentalSolutionsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
@@ -60,6 +63,7 @@ export function App() {
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboardPage />} />
                 <Route path="vehicles" element={<AdminVehiclesPage />} />
+                <Route path="gallery" element={<AdminGalleryPage />} />
                 <Route path="bookings" element={<AdminBookingsPage />} />
                 <Route path="customers" element={<AdminCustomersPage />} />
                 <Route path="enquiries" element={<AdminEnquiriesPage />} />

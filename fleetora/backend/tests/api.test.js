@@ -165,6 +165,44 @@ describe('FLEETORA Backend REST API', () => {
     assert.equal(res.status, 200);
     assert.match(res.headers['content-type'], /application\/xml/);
     assert.ok(res.text.includes('https://marwastartransport.com/'));
+    assert.ok(res.text.includes('https://marwastartransport.com/gallery'));
     assert.ok(res.text.includes('https://marwastartransport.com/fleet/isuzu-refrigerated-box-truck'));
+  });
+
+  it('GET /api/gallery returns seeded photos and admin CRUD manages gallery items', async () => {
+    const pubRes = await request(app).get('/api/gallery');
+    assert.equal(pubRes.status, 200);
+    assert.ok(pubRes.body.items.length >= 3);
+
+    const unauthCreate = await request(app).post('/api/gallery').send({
+      title: 'Unauthorized Photo',
+      imageUrl: '/images/isuzu-front.webp',
+    });
+    assert.equal(unauthCreate.status, 401);
+
+    const createRes = await request(app)
+      .post('/api/gallery')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        title: 'Mussafah Fleet Yard',
+        caption: 'Refrigerated box trucks staged for Abu Dhabi dispatch',
+        category: 'Business & Facilities',
+        imageUrl: '/images/hero-truck.webp',
+        featured: true,
+      });
+    assert.equal(createRes.status, 201);
+    const createdId = createRes.body.item._id;
+
+    const updateRes = await request(app)
+      .put(`/api/gallery/${createdId}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ title: 'Mussafah Dispatch Hub', active: true });
+    assert.equal(updateRes.status, 200);
+    assert.equal(updateRes.body.item.title, 'Mussafah Dispatch Hub');
+
+    const delRes = await request(app)
+      .delete(`/api/gallery/${createdId}`)
+      .set('Authorization', `Bearer ${adminToken}`);
+    assert.equal(delRes.status, 200);
   });
 });

@@ -22,6 +22,7 @@ export async function serveSitemap(_req, res, next) {
     const staticUrls = [
       { loc: '/', priority: '1.0', changefreq: 'weekly' },
       { loc: '/fleet', priority: '0.9', changefreq: 'daily' },
+      { loc: '/gallery', priority: '0.85', changefreq: 'weekly' },
       { loc: '/solutions', priority: '0.8', changefreq: 'monthly' },
       { loc: '/about', priority: '0.7', changefreq: 'monthly' },
       { loc: '/contact', priority: '0.8', changefreq: 'monthly' },

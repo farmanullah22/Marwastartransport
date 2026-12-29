@@ -7,3 +7,5 @@ Thumbs.db
 uploads/
 fleetora/backend/uploads/vehicles/*
 !fleetora/backend/uploads/vehicles/.gitkeep
+fleetora/backend/uploads/gallery/*
+!fleetora/backend/uploads/gallery/.gitkeep
