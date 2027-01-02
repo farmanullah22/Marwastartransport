@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, Building2, UserCheck, Shield } from 'lucide-react';
+import { useSettings } from '../context/SettingsContext';
 import SEO from '../components/SEO';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const SOLUTIONS = [
   {
@@ -45,28 +47,40 @@ const SOLUTIONS = [
     badge: 'Enterprise Fleet',
     title: 'Long-Term Business Rentals',
     summary:
-      'Structured fleet agreements for UAE logistics operators and growing food businesses expanding across Dubai, Abu Dhabi, and Sharjah.',
+      'Structured fleet arrangements for Abu Dhabi food operators, distributors, and commercial businesses expanding across Mussafah and Abu Dhabi.',
     points: [
-      'Consistent vehicle allocation aligned to multi-month operations',
-      'Supports expanding distribution corridors without capital lock-up',
+      'Consistent vehicle allocation aligned to multi-month Abu Dhabi operations',
+      'Supports commercial distribution without capital vehicle lock-up',
       'Direct operations desk support for ongoing fleet coordination',
     ],
   },
 ];
 
 export function RentalSolutionsPage() {
+  const { settings } = useSettings();
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
+
   return (
     <>
       <SEO
-        title="Rental Solutions | Daily, Weekly, Monthly & Long-Term UAE"
-        description="Daily, weekly, monthly, and long-term commercial refrigerated truck rental solutions across Abu Dhabi, Dubai, Sharjah & UAE with 24/7 support."
-        keywords="daily refrigerated truck rental UAE, monthly chiller truck lease Dubai, long term commercial truck rental Abu Dhabi"
+        title="Rental Solutions | Daily, Weekly, Monthly & Long-Term Abu Dhabi"
+        description="Daily, weekly, monthly, and long-term commercial refrigerated truck rental solutions in Abu Dhabi from Mussafah Industrial Area."
+        keywords="daily refrigerated truck rental Abu Dhabi, monthly chiller truck lease Abu Dhabi, long term commercial truck rental Mussafah"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Rental Solutions', item: `${siteUrl}/solutions` },
+          ],
+        }}
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-12 pt-24 sm:pb-16 sm:pt-32">
         <div className="container-fleet">
+          <Breadcrumbs items={[{ label: 'Rental Solutions' }]} />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5A64A]">
-            Commercial Terms · UAE
+            Commercial Terms · Abu Dhabi
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold text-[#F4F4F0] sm:text-5xl">
             Rental Solutions Built for Commerce

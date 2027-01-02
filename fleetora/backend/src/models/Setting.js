@@ -53,7 +53,13 @@ const settingSchema = new mongoose.Schema(
     },
     serviceAreas: {
       type: [String],
-      default: ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'UAE-Wide Commercial Routes'],
+      default: [
+        'Mussafah Industrial Area',
+        'Abu Dhabi City',
+        'ICAD Abu Dhabi',
+        'Mina Zayed',
+        'Al Mafraq',
+      ],
     },
     socialLinks: {
       instagram: { type: String, default: '', trim: true },
@@ -61,38 +67,51 @@ const settingSchema = new mongoose.Schema(
       facebook: { type: String, default: '', trim: true },
     },
     websiteContent: {
-      heroLabel: { type: String, default: 'COMMERCIAL VEHICLE RENTALS · UAE', trim: true },
-      heroHeadingLine1: { type: String, default: 'YOUR BUSINESS NEEDS.', trim: true },
-      heroHeadingLine2: { type: String, default: 'OUR FLEET DELIVERS.', trim: true },
+      heroLabel: {
+        type: String,
+        default: 'COMMERCIAL VEHICLE RENTALS · ABU DHABI',
+        trim: true,
+      },
+      heroHeadingLine1: {
+        type: String,
+        default: 'Commercial Vehicle &',
+        trim: true,
+      },
+      heroHeadingLine2: {
+        type: String,
+        default: 'Refrigerated Truck Rental in Abu Dhabi',
+        trim: true,
+      },
       heroDescription: {
         type: String,
-        default: 'Reliable refrigerated truck rental solutions designed to keep your business moving.',
+        default:
+          'Reliable commercial vehicle rental and specialized transportation solutions for businesses in Abu Dhabi.',
         trim: true,
       },
       aboutSummary: {
         type: String,
         default:
-          'Marwa Star Transport provides temperature-controlled commercial box trucks for businesses and individuals across the United Arab Emirates.',
+          'Marwa Star Transport provides commercial vehicle rental and specialized transportation solutions for businesses in Abu Dhabi from our base in Mussafah Industrial Area.',
         trim: true,
       },
       trustHighlights: {
         type: [trustHighlightSchema],
         default: [
           {
-            title: '24/7 Transport Support',
-            detail: 'Round-the-clock dispatch coordination and commercial rental assistance.',
+            title: 'Abu Dhabi Operations',
+            detail: 'Based in Mussafah Industrial Area serving businesses across Abu Dhabi.',
           },
           {
-            title: '1–10 TON Fleet Options',
-            detail: 'Commercial refrigerated box trucks sized from 1 to 10 ton payloads.',
+            title: 'Refrigerated & Commercial Fleet',
+            detail: 'Refrigerated box trucks, chiller and freezer vehicles, vans, and pickups.',
           },
           {
-            title: 'UAE-WIDE Service Coverage',
-            detail: 'Serving Abu Dhabi, Dubai, Sharjah, and inter-emirate commercial routes.',
+            title: 'Flexible Rental Options',
+            detail: 'Monthly, long-term, and operational rental arrangements tailored to your schedule.',
           },
           {
-            title: 'Flexible Rental Terms',
-            detail: 'Daily, weekly, monthly, and long-term business rental plans.',
+            title: 'Direct Enquiry Desk',
+            detail: 'Fast quotation coordination via phone, WhatsApp, and online booking requests.',
           },
         ],
       },

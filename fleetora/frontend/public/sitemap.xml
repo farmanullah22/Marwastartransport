@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marwastartransport.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://marwastartransport.com/fleet</loc><priority>0.9</priority></url>
-  <url><loc>https://marwastartransport.com/gallery</loc><priority>0.85</priority></url>
-  <url><loc>https://marwastartransport.com/fleet/isuzu-refrigerated-box-truck</loc><priority>0.85</priority></url>
-  <url><loc>https://marwastartransport.com/solutions</loc><priority>0.8</priority></url>
-  <url><loc>https://marwastartransport.com/about</loc><priority>0.7</priority></url>
-  <url><loc>https://marwastartransport.com/contact</loc><priority>0.8</priority></url>
+  <url><loc>https://marwastartransport.com/about</loc><priority>0.8</priority></url>
+  <url><loc>https://marwastartransport.com/services</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/refrigerated-truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/chiller-truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/freezer-truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/commercial-box-truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/chiller-van-rental-abu-dhabi</loc><priority>0.85</priority></url>
+  <url><loc>https://marwastartransport.com/freezer-van-rental-abu-dhabi</loc><priority>0.85</priority></url>
+  <url><loc>https://marwastartransport.com/monthly-truck-rental-abu-dhabi</loc><priority>0.9</priority></url>
+  <url><loc>https://marwastartransport.com/frozen-food-transportation-abu-dhabi</loc><priority>0.85</priority></url>
+  <url><loc>https://marwastartransport.com/pharmaceutical-transportation-abu-dhabi</loc><priority>0.85</priority></url>
+  <url><loc>https://marwastartransport.com/fleet</loc><priority>0.85</priority></url>
+  <url><loc>https://marwastartransport.com/fleet/isuzu-refrigerated-box-truck</loc><priority>0.8</priority></url>
+  <url><loc>https://marwastartransport.com/gallery</loc><priority>0.8</priority></url>
+  <url><loc>https://marwastartransport.com/solutions</loc><priority>0.75</priority></url>
+  <url><loc>https://marwastartransport.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://marwastartransport.com/blog/choosing-refrigerated-vs-chiller-truck-abu-dhabi</loc><priority>0.75</priority></url>
+  <url><loc>https://marwastartransport.com/blog/monthly-commercial-truck-rental-guide-abu-dhabi</loc><priority>0.75</priority></url>
+  <url><loc>https://marwastartransport.com/blog/cold-chain-best-practices-frozen-food-abu-dhabi</loc><priority>0.75</priority></url>
+  <url><loc>https://marwastartransport.com/blog/preparing-business-commercial-truck-quote-abu-dhabi</loc><priority>0.75</priority></url>
+  <url><loc>https://marwastartransport.com/contact</loc><priority>0.85</priority></url>
   <url><loc>https://marwastartransport.com/request-quote</loc><priority>0.9</priority></url>
   <url><loc>https://marwastartransport.com/privacy-policy</loc><priority>0.4</priority></url>
   <url><loc>https://marwastartransport.com/terms-and-conditions</loc><priority>0.4</priority></url>

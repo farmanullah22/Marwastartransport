@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /images/
+Allow: /videos/
+Allow: /assets/
 Disallow: /admin
+Disallow: /admin/
 
 Sitemap: https://marwastartransport.com/sitemap.xml

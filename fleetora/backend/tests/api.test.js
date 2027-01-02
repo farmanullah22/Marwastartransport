@@ -80,8 +80,8 @@ describe('FLEETORA Backend REST API', () => {
       startDate: '2026-06-10',
       rentalDuration: 'Weekly',
       driverPreference: 'Without Driver',
-      pickupLocation: 'Al Quoz Industrial Area, Dubai',
-      additionalRequirements: 'Chilled cargo 2C',
+      pickupLocation: 'Mussafah Industrial Area, Abu Dhabi',
+      additionalRequirements: 'Chilled cargo',
     });
     assert.equal(res.status, 201);
     assert.equal(res.body.booking.status, 'Pending');
@@ -99,7 +99,7 @@ describe('FLEETORA Backend REST API', () => {
       startDate: '2026-06-12',
       rentalDuration: 'Weekly',
       driverPreference: 'With Driver',
-      pickupLocation: 'Jebel Ali, Dubai',
+      pickupLocation: 'ICAD, Abu Dhabi',
     });
     assert.equal(secondRes.status, 201);
     overlappingBookingId = secondRes.body.booking._id;
@@ -128,7 +128,7 @@ describe('FLEETORA Backend REST API', () => {
       startDate: '2026-06-14',
       rentalDuration: 'Daily',
       driverPreference: 'Without Driver',
-      pickupLocation: 'Sharjah Industrial Area',
+      pickupLocation: 'Mina Zayed, Abu Dhabi',
     });
     assert.equal(publicOverlap.status, 409);
   });
@@ -136,11 +136,11 @@ describe('FLEETORA Backend REST API', () => {
   it('POST /api/enquiries creates contact enquiry and admin can read stats/customers/settings', async () => {
     const enqRes = await request(app).post('/api/enquiries').send({
       name: 'Layla Al Suwaidi',
-      email: 'layla@dubaifoods.ae',
+      email: 'layla@abudhabifoods.ae',
       phone: '+971504445566',
-      companyName: 'Dubai Foods',
+      companyName: 'Abu Dhabi Foods',
       subject: 'Monthly Refrigerated Fleet',
-      message: 'Need details for long-term refrigerated box truck rental in Dubai.',
+      message: 'Need details for monthly refrigerated box truck rental in Abu Dhabi.',
       preferredContact: 'WhatsApp',
     });
     assert.equal(enqRes.status, 201);
@@ -165,8 +165,15 @@ describe('FLEETORA Backend REST API', () => {
     assert.equal(res.status, 200);
     assert.match(res.headers['content-type'], /application\/xml/);
     assert.ok(res.text.includes('https://marwastartransport.com/'));
+    assert.ok(res.text.includes('https://marwastartransport.com/services'));
+    assert.ok(res.text.includes('https://marwastartransport.com/truck-rental-abu-dhabi'));
+    assert.ok(res.text.includes('https://marwastartransport.com/refrigerated-truck-rental-abu-dhabi'));
+    assert.ok(res.text.includes('https://marwastartransport.com/pharmaceutical-transportation-abu-dhabi'));
+    assert.ok(res.text.includes('https://marwastartransport.com/blog'));
     assert.ok(res.text.includes('https://marwastartransport.com/gallery'));
     assert.ok(res.text.includes('https://marwastartransport.com/fleet/isuzu-refrigerated-box-truck'));
+    assert.equal(res.text.includes('dubai'), false);
+    assert.equal(res.text.includes('sharjah'), false);
   });
 
   it('GET /api/gallery returns seeded photos and admin CRUD manages gallery items', async () => {

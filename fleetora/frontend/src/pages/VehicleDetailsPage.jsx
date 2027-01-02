@@ -159,9 +159,9 @@ export function VehicleDetailsPage() {
   return (
     <>
       <SEO
-        title={`${vehicle.name} Rental · UAE`}
+        title={`${vehicle.name} Rental · Abu Dhabi`}
         description={vehicle.description}
-        keywords={`${vehicle.name}, ${vehicle.brand} refrigerated truck rental UAE, ${vehicle.category} Abu Dhabi, chiller truck hire Dubai`}
+        keywords={`${vehicle.name}, ${vehicle.brand} refrigerated truck rental Abu Dhabi, ${vehicle.category} Mussafah`}
         image={images[0]?.url}
         type="product"
         structuredData={vehicleStructuredData}

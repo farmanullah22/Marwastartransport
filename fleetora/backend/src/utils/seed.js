@@ -42,7 +42,7 @@ export async function seedDatabase({ closeConnection = false } = {}) {
       year: null,
       category: 'Refrigerated Commercial Truck',
       description:
-        'White commercial refrigerated box truck with a roof-mounted refrigeration unit, engineered for temperature-controlled cargo delivery across the UAE. (Development sample record — update exact specifications and pricing in the Admin Dashboard.)',
+        'White commercial refrigerated box truck with a roof-mounted refrigeration unit, designed for temperature-controlled commercial transportation in Abu Dhabi. (Development sample record — update exact specifications and pricing in the Admin Dashboard.)',
       specifications: {
         loadCapacity: 'Configurable (Placeholder)',
         cargoDimensions: 'Configurable (Placeholder)',
@@ -82,7 +82,8 @@ export async function seedDatabase({ closeConnection = false } = {}) {
     await GalleryItem.insertMany([
       {
         title: 'Isuzu Refrigerated Box Truck — Exterior',
-        caption: 'White commercial refrigerated box truck with roof-mounted cooling unit for UAE cold-chain delivery.',
+        caption:
+          'White commercial refrigerated box truck with roof-mounted cooling unit for Abu Dhabi cold-chain transport.',
         category: 'Refrigerated Fleet',
         imageUrl: '/images/isuzu-front.webp',
         featured: true,
@@ -91,7 +92,8 @@ export async function seedDatabase({ closeConnection = false } = {}) {
       },
       {
         title: 'Food-Grade Insulated Cargo Interior',
-        caption: 'Clean stainless steel and ribbed aluminum refrigerated cargo bay ready for temperature-controlled loads.',
+        caption:
+          'Clean stainless steel and ribbed aluminum refrigerated cargo bay ready for temperature-controlled loads in Abu Dhabi.',
         category: 'Vehicles',
         imageUrl: '/images/isuzu-cargo.webp',
         featured: true,
@@ -99,8 +101,9 @@ export async function seedDatabase({ closeConnection = false } = {}) {
         sortOrder: 2,
       },
       {
-        title: 'UAE Commercial Dispatch Operations',
-        caption: 'Serving Abu Dhabi, Dubai, Sharjah, and UAE-wide routes with 24/7 transport support.',
+        title: 'Abu Dhabi Commercial Dispatch Operations',
+        caption:
+          'Serving commercial businesses across Mussafah Industrial Area and Abu Dhabi.',
         category: 'Operations',
         imageUrl: '/images/hero-truck.webp',
         featured: false,

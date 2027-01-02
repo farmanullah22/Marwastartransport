@@ -86,9 +86,9 @@ export function GalleryPage() {
   return (
     <>
       <SEO
-        title="Fleet & Business Gallery | Refrigerated Trucks UAE"
-        description={`Explore photos of ${settings.businessName}'s commercial refrigerated box trucks, cargo interiors, and UAE fleet operations.`}
-        keywords="Marwa Star Transport gallery, Isuzu refrigerated truck photos UAE, chiller truck interior, commercial fleet UAE"
+        title="Fleet & Business Gallery | Refrigerated Trucks Abu Dhabi"
+        description={`Explore photos of ${settings.businessName}'s commercial refrigerated box trucks, cargo interiors, and Abu Dhabi fleet operations.`}
+        keywords="Marwa Star Transport gallery, Isuzu refrigerated truck photos Abu Dhabi, chiller truck interior, commercial fleet Mussafah"
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -234,10 +234,10 @@ export function GalleryPage() {
                 Ready to Book
               </span>
               <h2 className="mt-2 font-display text-xl font-bold text-[#F4F4F0] sm:text-2xl">
-                Need a Refrigerated Commercial Truck in the UAE?
+                Need a Refrigerated Commercial Truck in Abu Dhabi?
               </h2>
               <p className="mt-1.5 text-sm text-[#A7ADB7]">
-                1–10 ton fleet options with 24/7 transport support across all Emirates.
+                Refrigerated box trucks, chiller and freezer vehicles, and commercial trucks in Abu Dhabi.
               </p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

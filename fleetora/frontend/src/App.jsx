@@ -11,6 +11,11 @@ import FleetPage from './pages/FleetPage';
 import GalleryPage from './pages/GalleryPage';
 import VehicleDetailsPage from './pages/VehicleDetailsPage';
 import RentalSolutionsPage from './pages/RentalSolutionsPage';
+import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import AbuDhabiTruckRentalPage from './pages/AbuDhabiTruckRentalPage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import RequestQuotePage from './pages/RequestQuotePage';
@@ -25,6 +30,7 @@ import AdminBookingsPage from './pages/admin/AdminBookingsPage';
 import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 import AdminEnquiriesPage from './pages/admin/AdminEnquiriesPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+import { SERVICES_DATA } from './data/servicesData';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,15 +50,28 @@ export function App() {
             {/* Public Website */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/fleet" element={<FleetPage />} />
               <Route path="/fleet/:id" element={<VehicleDetailsPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/solutions" element={<RentalSolutionsPage />} />
-              <Route path="/about" element={<AboutPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/truck-rental-abu-dhabi" element={<AbuDhabiTruckRentalPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/request-quote" element={<RequestQuotePage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="/terms-and-conditions" element={<TermsPage />} />
+
+              {/* Dedicated Abu Dhabi Service Landing Pages */}
+              {SERVICES_DATA.map((service) => (
+                <Route
+                  key={service.slug}
+                  path={`/${service.slug}`}
+                  element={<ServiceDetailPage slug={service.slug} />}
+                />
+              ))}
             </Route>
 
             {/* Admin Auth */}

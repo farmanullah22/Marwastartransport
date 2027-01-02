@@ -4,13 +4,15 @@ import { Mail, MapPin, Phone, MessageCircle, ShieldCheck } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useSettings } from '../context/SettingsContext';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { SERVICES_DATA } from '../data/servicesData';
 
 export function Footer() {
   const { settings } = useSettings();
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
-    `Hello ${settings.businessName}, I would like to discuss commercial truck rental options in the UAE.`
+    `Hello ${settings.businessName}, I would like to discuss commercial vehicle rental options in Abu Dhabi.`
   );
+  const phoneHref = `tel:${String(settings.contactNumber || '+971501279944').replace(/\s+/g, '')}`;
 
   const socialItems = [
     { key: 'instagram', label: 'Instagram', url: settings.socialLinks?.instagram },
@@ -26,8 +28,8 @@ export function Footer() {
           <div className="space-y-4 sm:space-y-5">
             <BrandLogo businessName={settings.businessName} logoUrl={settings.logo} />
             <p className="text-sm leading-relaxed text-[#A7ADB7]">
-              {settings.tagline} Dedicated refrigerated commercial box truck rentals engineered for
-              businesses and individuals across the United Arab Emirates.
+              {settings.tagline} Commercial vehicle rental, refrigerated box trucks, chiller and
+              freezer vehicles, and specialized transportation solutions for businesses in Abu Dhabi.
             </p>
             <div className="flex flex-wrap gap-2">
               {(settings.serviceAreas || []).slice(0, 4).map((area) => (
@@ -41,15 +43,25 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
+          {/* Main Navigation */}
           <div>
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F4F4F0]">
               Navigation
             </h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-5 space-y-2.5 text-sm">
               <li>
                 <Link to="/" className="transition-colors hover:text-[#D5A64A]">
                   Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="transition-colors hover:text-[#D5A64A]">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="transition-colors hover:text-[#D5A64A]">
+                  Services
                 </Link>
               </li>
               <li>
@@ -63,13 +75,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="transition-colors hover:text-[#D5A64A]">
-                  Rental Solutions
+                <Link to="/blog" className="transition-colors hover:text-[#D5A64A]">
+                  Blog
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="transition-colors hover:text-[#D5A64A]">
-                  About Us
+                <Link to="/truck-rental-abu-dhabi" className="transition-colors hover:text-[#D5A64A]">
+                  Truck Rental Abu Dhabi
                 </Link>
               </li>
               <li>
@@ -85,61 +97,45 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Rental Services */}
+          {/* Dedicated Service Pages */}
           <div>
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F4F4F0]">
-              Rental Services
+              Abu Dhabi Services
             </h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <Link to="/solutions#daily" className="transition-colors hover:text-[#D5A64A]">
-                  Daily Commercial Rentals
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions#weekly" className="transition-colors hover:text-[#D5A64A]">
-                  Weekly Fleet Coverage
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions#monthly" className="transition-colors hover:text-[#D5A64A]">
-                  Monthly Business Contracts
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions#long-term" className="transition-colors hover:text-[#D5A64A]">
-                  Long-Term Corporate Leases
-                </Link>
-              </li>
-              <li>
-                <Link to="/fleet" className="transition-colors hover:text-[#D5A64A]">
-                  Refrigerated Box Trucks
-                </Link>
-              </li>
+            <ul className="mt-5 space-y-2.5 text-sm">
+              {SERVICES_DATA.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/${service.slug}`}
+                    className="transition-colors hover:text-[#D5A64A]"
+                  >
+                    {service.navLabel}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Details */}
+          {/* Abu Dhabi Contact Details */}
           <div>
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F4F4F0]">
-              UAE Operations Desk
+              Abu Dhabi Operations Desk
             </h3>
             <ul className="mt-5 space-y-3.5 text-sm">
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A64A]" />
-                <a
-                  href={`tel:${String(settings.contactNumber || '').replace(/\s+/g, '')}`}
-                  className="hover:text-[#D5A64A]"
-                >
+                <a href={phoneHref} className="hover:text-[#D5A64A]">
                   {settings.contactNumber}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A64A]" />
-                <a href={`mailto:${settings.email}`} className="break-all hover:text-[#D5A64A]">
-                  {settings.email}
-                </a>
-              </li>
+              {settings.email && (
+                <li className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A64A]" />
+                  <a href={`mailto:${settings.email}`} className="break-all hover:text-[#D5A64A]">
+                    {settings.email}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A64A]" />
                 <span>{settings.address}</span>
@@ -152,7 +148,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 rounded-sm border border-[#D5A64A]/40 bg-[#191F29] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F0] transition-colors hover:border-[#D5A64A] hover:text-[#D5A64A]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#D5A64A]" />
-                  WhatsApp Direct
+                  WhatsApp Us
                 </a>
               </li>
             </ul>
@@ -178,7 +174,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-[#F4F4F0]/10 pt-7 text-xs sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
           <p>
             © {new Date().getFullYear()} {settings.businessName}. Commercial Vehicle &amp; Refrigerated
-            Truck Rentals · UAE.
+            Truck Rentals · Abu Dhabi, UAE.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-6">
             <Link to="/privacy-policy" className="hover:text-[#F4F4F0]">

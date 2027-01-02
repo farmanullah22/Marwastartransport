@@ -4,6 +4,7 @@ import api from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import SEO from '../components/SEO';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 export function ContactPage() {
   const { settings } = useSettings();
@@ -60,25 +61,36 @@ export function ContactPage() {
     `Hello ${settings.businessName}, I would like to speak with your fleet team regarding a UAE commercial truck rental.`
   );
 
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
+
   return (
     <>
       <SEO
-        title="Contact Us | Abu Dhabi & UAE Operations Desk"
-        description={`Contact ${settings.businessName} (+971 50 1279944) for 24/7 commercial refrigerated truck rentals in Mussafah Abu Dhabi, Dubai, Sharjah & across the UAE.`}
-        keywords="Marwa Star Transport contact, refrigerated truck rental Mussafah Abu Dhabi, chiller truck WhatsApp UAE"
+        title="Contact Us | Abu Dhabi Operations Desk"
+        description={`Contact ${settings.businessName} (${settings.contactNumber}) in Mussafah Industrial Area, Abu Dhabi for commercial vehicle and refrigerated truck rentals.`}
+        keywords="Marwa Star Transport contact, refrigerated truck rental Mussafah Abu Dhabi, commercial truck WhatsApp Abu Dhabi"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${siteUrl}/contact` },
+          ],
+        }}
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-12 pt-24 sm:pb-16 sm:pt-32">
         <div className="container-fleet">
+          <Breadcrumbs items={[{ label: 'Contact Us' }]} />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5A64A]">
-            UAE Fleet Desk
+            Abu Dhabi Operations Desk
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold text-[#F4F4F0] sm:text-5xl">
-            Contact Our Team
+            Contact Our Abu Dhabi Team
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A7ADB7] sm:text-base">
-            Speak directly with our operations coordinators for custom fleet requirements,
-            long-term commercial contracts, or immediate availability questions.
+            Speak directly with our Mussafah operations coordinators for commercial vehicle rentals,
+            refrigerated truck quotations, or monthly fleet enquiries in Abu Dhabi.
           </p>
         </div>
       </section>

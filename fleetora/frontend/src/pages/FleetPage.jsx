@@ -1,10 +1,14 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Search, SlidersHorizontal, AlertCircle, RotateCcw } from 'lucide-react';
 import api from '../services/api';
+import { useSettings } from '../context/SettingsContext';
 import SEO from '../components/SEO';
+import Breadcrumbs from '../components/Breadcrumbs';
 import VehicleCard from '../components/VehicleCard';
 
 export function FleetPage() {
+  const { settings } = useSettings();
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -64,15 +68,32 @@ export function FleetPage() {
   return (
     <>
       <SEO
-        title="Our Commercial Fleet | Refrigerated & Chiller Trucks UAE"
-        description="Browse Marwa Star Transport's 1–10 ton refrigerated commercial box trucks available for daily, weekly, monthly, and long-term rental across Abu Dhabi, Dubai & UAE."
-        keywords="commercial truck fleet UAE, refrigerated box truck rental, Isuzu chiller truck Abu Dhabi, 1 to 10 ton truck hire Dubai"
+        title="Our Commercial Fleet | Refrigerated & Box Trucks Abu Dhabi"
+        description="Browse Marwa Star Transport's refrigerated commercial box trucks, chiller and freezer units, and commercial vehicles available for rental in Abu Dhabi."
+        keywords="commercial truck fleet Abu Dhabi, refrigerated box truck rental, Isuzu chiller truck Abu Dhabi, truck hire Mussafah"
+        structuredData={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Our Commercial Fleet in Abu Dhabi',
+            url: `${siteUrl}/fleet`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Our Fleet', item: `${siteUrl}/fleet` },
+            ],
+          },
+        ]}
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-10 pt-24 sm:pb-14 sm:pt-32">
         <div className="container-fleet">
+          <Breadcrumbs items={[{ label: 'Our Fleet' }]} />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5A64A]">
-            Fleet Catalogue · UAE
+            Fleet Catalogue · Abu Dhabi
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold text-[#F4F4F0] sm:text-5xl">
             Our Commercial Fleet

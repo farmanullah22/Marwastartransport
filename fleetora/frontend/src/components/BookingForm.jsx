@@ -6,13 +6,13 @@ import { buildRentalWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp'
 
 const DURATION_OPTIONS = ['Daily', 'Weekly', 'Monthly', 'Long-Term'];
 const DRIVER_OPTIONS = ['Without Driver', 'With Driver'];
-const UAE_LOCATIONS = [
+const ABU_DHABI_LOCATIONS = [
   'Abu Dhabi — Mussafah Industrial Area',
-  'Dubai — Al Quoz Industrial Area',
-  'Dubai — Jebel Ali / DIP',
-  'Dubai — Al Aweer / Ras Al Khor',
-  'Sharjah — Industrial Area',
-  'Ajman — Industrial Area',
+  'Abu Dhabi — ICAD I / II / III',
+  'Abu Dhabi — Mina Zayed / Port Area',
+  'Abu Dhabi — Al Mafraq Industrial Area',
+  'Abu Dhabi — KIZAD',
+  'Abu Dhabi City',
 ];
 
 export function BookingForm({ preselectedVehicleId = '', compact = false }) {
@@ -376,19 +376,19 @@ export function BookingForm({ preselectedVehicleId = '', compact = false }) {
 
         <div>
           <label htmlFor="pickupLocation" className="mb-2 block text-xs uppercase tracking-[0.14em] text-[#A7ADB7]">
-            Pickup Location (UAE) *
+            Pickup Location (Abu Dhabi) *
           </label>
           <input
             id="pickupLocation"
             name="pickupLocation"
-            list="uae-pickup-locations"
+            list="abudhabi-pickup-locations"
             value={form.pickupLocation}
             onChange={handleChange}
-            placeholder="Select or type UAE location"
+            placeholder="Select or type Abu Dhabi location"
             className="input-dark"
           />
-          <datalist id="uae-pickup-locations">
-            {UAE_LOCATIONS.map((loc) => (
+          <datalist id="abudhabi-pickup-locations">
+            {ABU_DHABI_LOCATIONS.map((loc) => (
               <option key={loc} value={loc} />
             ))}
           </datalist>

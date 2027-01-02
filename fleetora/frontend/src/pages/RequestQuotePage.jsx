@@ -4,6 +4,7 @@ import { ShieldCheck, Clock, MessageCircle } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import SEO from '../components/SEO';
+import Breadcrumbs from '../components/Breadcrumbs';
 import BookingForm from '../components/BookingForm';
 
 export function RequestQuotePage() {
@@ -16,18 +17,29 @@ export function RequestQuotePage() {
     `Hello ${settings.businessName}, I would like to request a quote for a refrigerated commercial truck rental.`
   );
 
+  const siteUrl = (settings.siteUrl || 'https://marwastartransport.com').replace(/\/$/, '');
+
   return (
     <>
       <SEO
-        title="Request a Rental Quote"
-        description="Submit a 1–10 ton commercial refrigerated truck rental enquiry in the UAE. Choose your vehicle, dates, rental duration, and driver preference."
-        keywords="refrigerated truck quote UAE, rent chiller truck Abu Dhabi, commercial truck booking Dubai"
+        title="Request a Rental Quote | Abu Dhabi Commercial Fleet"
+        description="Submit a commercial vehicle or refrigerated truck rental enquiry in Abu Dhabi. Choose your vehicle, dates, rental duration, and driver preference."
+        keywords="refrigerated truck quote Abu Dhabi, rent chiller truck Mussafah, commercial truck booking Abu Dhabi"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Request a Quote', item: `${siteUrl}/request-quote` },
+          ],
+        }}
       />
 
       <section className="border-b border-[#F4F4F0]/10 bg-[#141A24] pb-10 pt-24 sm:pb-14 sm:pt-32">
         <div className="container-fleet">
+          <Breadcrumbs items={[{ label: 'Request a Quote' }]} />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D5A64A]">
-            Rental Enquiry System
+            Rental Enquiry System · Abu Dhabi
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold text-[#F4F4F0] sm:text-5xl">
             Request a Rental Quote
